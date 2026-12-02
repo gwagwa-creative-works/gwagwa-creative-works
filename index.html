@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>ぐわぐわクリエイティブワークス | Gwagwa Creative Works</title>
+
+  <meta name="description" content="ぐわぐわクリエイティブワークス。ホバ猫（Hoverpurr）を中心に、イラスト、物語、ゲーム、グッズなどをつくっています。">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: #f7f8f5;
+      color: #303330;
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Hiragino Kaku Gothic ProN",
+        "Yu Gothic",
+        Meiryo,
+        sans-serif;
+      line-height: 1.8;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(100% - 40px, 960px);
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 28px 0;
+      border-bottom: 1px solid #e4e7e1;
+      background: rgba(247, 248, 245, 0.95);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      font-size: 0.85rem;
+      color: #666b66;
+    }
+
+    nav a:hover {
+      color: #303330;
+    }
+
+    .hero {
+      padding: 100px 0 110px;
+      text-align: center;
+    }
+
+    .hero-kicker {
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      color: #6c766c;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 7vw, 4.8rem);
+      line-height: 1.15;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-copy {
+      margin: 26px auto 0;
+      max-width: 620px;
+      font-size: 1rem;
+      color: #646964;
+    }
+
+    .hoverpurr {
+      display: inline-block;
+      margin-top: 38px;
+      padding: 13px 24px;
+      border: 1px solid #d9ded7;
+      border-radius: 999px;
+      background: white;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    section {
+      padding: 90px 0;
+    }
+
+    section:nth-of-type(even) {
+      background: #ffffff;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      color: #778077;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0 0 28px;
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      letter-spacing: 0.03em;
+    }
+
+    .intro {
+      max-width: 700px;
+      color: #5f645f;
+    }
+
+    .character-card {
+      margin-top: 40px;
+      padding: 38px;
+      background: #f4f5f1;
+      border: 1px solid #e2e5df;
+      border-radius: 24px;
+    }
+
+    .character-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .character-en {
+      color: #7a807a;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .catchphrase {
+      display: inline-block;
+      margin: 10px 0 20px;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .links {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 40px;
+    }
+
+    .link-card {
+      display: block;
+      padding: 24px;
+      background: #ffffff;
+      border: 1px solid #e2e5df;
+      border-radius: 18px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .link-card:hover {
+      transform: translateY(-3px);
+      border-color: #bcc5bb;
+    }
+
+    .link-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .link-description {
+      font-size: 0.85rem;
+      color: #747974;
+    }
+
+    .coming-soon {
+      margin-top: 18px;
+      font-size: 0.8rem;
+      color: #888d88;
+    }
+
+    footer {
+      padding: 45px 0;
+      background: #303330;
+      color: #dfe2dd;
+      font-size: 0.8rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 700px) {
+      .container {
+        width: min(100% - 28px, 960px);
+      }
+
+      header {
+        padding: 20px 0;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .hero {
+        padding: 75px 0 85px;
+      }
+
+      section {
+        padding: 70px 0;
+      }
+
+      .links {
+        grid-template-columns: 1fr;
+      }
+
+      .character-card {
+        padding: 28px 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <div class="logo">GWAGWA CREATIVE WORKS</div>
+
+      <nav>
+        <a href="#hoverpurr">ホバ猫</a>
+        <a href="#works">WORKS</a>
+        <a href="#links">LINKS</a>
+      </nav>
+    </div>
+  </header>
+
+
+  <main>
+
+    <section class="hero">
+      <div class="container">
+
+        <div class="hero-kicker">
+          GWAGWA CREATIVE WORKS
+        </div>
+
+        <h1>
+          ぐわぐわ<br>
+          クリエイティブワークス
+        </h1>
+
+        <p class="hero-copy">
+          キャラクター、イラスト、物語、ゲーム。<br>
+          小さな世界をつくって、少しずつ広げています。
+        </p>
+
+        <div class="hoverpurr">
+          うれしすぎてホバリング!?
+        </div>
+
+      </div>
+    </section>
+
+
+    <section id="hoverpurr">
+      <div class="container">
+
+        <div class="section-label">CHARACTER</div>
+
+        <h2>ホバ猫 / Hoverpurr</h2>
+
+        <p class="intro">
+          ホバ猫は、大好きな飼い主さんが帰ってくると、
+          うれしすぎてしっぽを振り、浮いてしまう猫。
+        </p>
+
+        <div class="character-card">
+
+          <div class="character-name">
+            ホバ猫
+          </div>
+
+          <div class="character-en">
+            Hoverpurr
+          </div>
+
+          <div class="catchphrase">
+            うれしすぎてホバリング!?
+          </div>
+
+          <p>
+            ちょっとドヤ顔で、ちょっと自由。
+            今日もどこかで、ふわっと浮いています。
+          </p>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <section id="works">
+      <div class="container">
+
+        <div class="section-label">WORKS</div>
+
+        <h2>つくっているもの</h2>
+
+        <p class="intro">
+          ホバ猫を中心に、イラストやショートストーリー、
+          LINEスタンプ、ゲーム、グッズなどを展開していきます。
+        </p>
+
+        <div class="links">
+
+          <a class="link-card"
+             href="https://store.line.me/stickershop/product/38070801/ja"
+             target="_blank"
+             rel="noopener">
+            <div class="link-title">
+              LINEスタンプ
+            </div>
+            <div class="link-description">
+              ホバ猫の日常スタンプなどを販売中。
+            </div>
+          </a>
+
+          <a class="link-card"
+             href="https://www.tiktok.com/@gwamjdpm7"
+             target="_blank"
+             rel="noopener">
+            <div class="link-title">
+              TikTok
+            </div>
+            <div class="link-description">
+              ホバ猫や猫たちのショート動画を発信中。
+            </div>
+          </a>
+
+          <a class="link-card"
+             href="https://x.com/"
+             target="_blank"
+             rel="noopener">
+            <div class="link-title">
+              X
+            </div>
+            <div class="link-description">
+              ホバ猫のイラストや小さな物語を発信中。
+            </div>
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <section id="links">
+      <div class="container">
+
+        <div class="section-label">COMING SOON</div>
+
+        <h2>これからの世界</h2>
+
+        <p class="intro">
+          ゲーム、グッズ、コラボレーションなど、
+          ホバ猫の世界を少しずつ広げていきます。
+        </p>
+
+        <p class="coming-soon">
+          GAME / GOODS / STORIES / COLLABORATION
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        © Gwagwa Creative Works
+      </div>
+
+      <div>
+        Hoverpurr / ホバ猫
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
