@@ -709,6 +709,32 @@
         transition-duration: 0.01ms !important;
       }
     }
+    .character-name {
+  margin: 0 0 6px;
+  font-family: var(--sans);
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.character-name span {
+  display: block;
+  margin-top: 2px;
+  color: var(--sage);
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 300;
+  letter-spacing: 0.14em;
+}
+    .coming-placeholder {
+  font-family: var(--serif);
+  font-size: 1rem;
+  letter-spacing: 0.18em;
+  background:
+    radial-gradient(circle at 25% 25%, rgba(217,154,160,0.18), transparent 28%),
+    radial-gradient(circle at 75% 75%, rgba(216,197,165,0.28), transparent 30%),
+    var(--sage-light);
+}
   </style>
 </head>
 
@@ -823,22 +849,24 @@
         <div class="section-heading">
           <p class="section-label">OUR CHARACTER</p>
           <h2>ホバ猫について</h2>
-          <p>うれしすぎると、浮いちゃう猫。</p>
+          <p>うれしすぎてホバリング!?</p>
         </div>
 
         <div class="feature-grid">
 
           <article class="feature-card">
             <div>
-              <h3>Hoverpurr</h3>
-              <p class="feature-subtitle">ホバ猫</p>
-              <p>
-                うれしすぎると、しっぽを振りすぎて
-                ホバリングしちゃう。
-                いつでもあなたのそばにいる、
-                ちょっと特別なねこです。
-              </p>
-            </div>
+  <h3 class="character-name">
+    ホバ猫
+    <span>ホバパー</span>
+  </h3>
+  <p>
+    うれしいと、しっぽを振りすぎて
+    ホバリングしちゃう。
+    いつでもあなたのそばにいる、
+    ちょっと特別なねこです。
+  </p>
+</div>
 
             <img
               class="feature-image"
@@ -860,7 +888,9 @@
               <a class="feature-link" href="#links">作品・SNSを見る ›</a>
             </div>
 
-            <div class="works-placeholder" aria-hidden="true">✿</div>
+            <div class="works-placeholder coming-placeholder">
+  <span>COMING SOON</span>
+</div>
           </article>
 
         </div>
