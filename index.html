@@ -736,6 +736,44 @@
     radial-gradient(circle at 75% 75%, rgba(216,197,165,0.28), transparent 30%),
     var(--sage-light);
 }
+    /* Smartphone only adjustments */
+@media (max-width: 760px) {
+
+  /* ① ホバ猫：スマホでも穏やかに浮遊 */
+  .hero-image {
+    animation: mobile-float 6s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  @keyframes mobile-float {
+    0%, 100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, -4px, 0);
+    }
+  }
+
+  /* ② WORKS：COMING SOONを中央配置 */
+  .works-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    text-align: center;
+  }
+
+  .coming-placeholder {
+    text-align: center;
+  }
+
+  /* ③ これからの世界：赤い星を右下へ移動 */
+  .coming-banner::after {
+    right: 8%;
+    bottom: 12px;
+  }
+
+}
   </style>
 </head>
 
