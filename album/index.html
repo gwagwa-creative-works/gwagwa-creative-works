@@ -371,8 +371,8 @@
           <label class="sort-wrap" for="sort-order">
             並び替え
             <select id="sort-order">
-              <option value="newest">作品番号順</option>
-            </select>
+  <option value="newest">作品番号順</option>
+</select>
           </label>
         </div>
 
@@ -422,15 +422,7 @@ function renderWorks() {
     ? [...window.GWAGWA_WORKS]
     : [];
 
-  const mode = sortOrder.value;
-
-  works.sort((a, b) => {
-    if (mode === "popular") {
-      return (Number(b.likes) || 0) - (Number(a.likes) || 0);
-    }
-
-    return Number(a.number) - Number(b.number);
-  });
+  works.sort((a, b) => Number(a.number) - Number(b.number));
 
   count.textContent = String(works.length).padStart(2, "0");
 
@@ -488,10 +480,6 @@ function renderWorks() {
       </article>`;
   }).join("");
 }
-
-    
-
-    sortOrder.addEventListener("change", renderWorks);
     renderWorks();
   </script>
 </body>
