@@ -810,6 +810,26 @@ a, button {
   text-align: center;
 }
 
+/* Hover reveal effect */
+
+.works-placeholder::before,
+.works-placeholder::after,
+.works-placeholder span {
+  transition: opacity 0.5s ease, filter 0.5s ease;
+}
+
+.works-placeholder:hover::before {
+  filter: blur(0);
+}
+
+.works-placeholder:hover::after {
+  opacity: 0.18;
+}
+
+.works-placeholder:hover span {
+  opacity: 0;
+}
+
   </style>
 </head>
 
