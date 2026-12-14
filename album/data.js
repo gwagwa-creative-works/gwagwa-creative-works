@@ -14,4 +14,8 @@ window.GWAGWA_WORKS = [
     number: 2,
     image: "./images/002.jpg"
   }
+  {
+    number: 3,
+    image: "./images/003.jpg"
+  }
 ];
