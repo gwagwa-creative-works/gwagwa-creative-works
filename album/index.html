@@ -418,48 +418,79 @@
       return `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, "0")}.${String(date.getDate()).padStart(2, "0")}`;
     }
 
-    function renderWorks() {
-      const works = Array.isArray(window.GWAGWA_WORKS) ? [...window.GWAGWA_WORKS] : [];
-      const mode = sortOrder.value;
+function renderWorks() {
+  const works = Array.isArray(window.GWAGWA_WORKS)
+    ? [...window.GWAGWA_WORKS]
+    : [];
 
-      works.sort((a, b) => {
-        if (mode === "popular") {
-          return (Number(b.likes) || 0) - (Number(a.likes) || 0)
-            || String(b.firstAppearance || "").localeCompare(String(a.firstAppearance || ""));
-        }
-        return String(b.firstAppearance || "").localeCompare(String(a.firstAppearance || ""));
-      });
+  const mode = sortOrder.value;
 
-      count.textContent = String(works.length).padStart(2, "0");
-
-      if (works.length === 0) {
-        grid.innerHTML = '<div class="empty-state"><p>アルバムを準備しています。</p></div>';
-        return;
-      }
-
-      grid.innerHTML = works.map(work => {
-        const image = work.image
-          ? `<img class="work-image" src="${escapeHTML(work.image)}" alt="${escapeHTML(work.title || "作品画像")}" loading="lazy">`
-          : `<div class="image-placeholder">GWAGWA</div>`;
-        const sns = work.snsUrl
-          ? `<a class="sns-link" href="${escapeHTML(work.snsUrl)}" target="_blank" rel="noopener noreferrer">SNSで見る ↗</a>`
-          : "";
-
-        return `
-          <article class="work-card">
-            <div class="work-image-link">${image}</div>
-            <div class="work-body">
-              <div class="work-meta">
-                <span class="work-number">NO. ${escapeHTML(String(work.number).padStart(3, "0"))}</span>
-                <time datetime="${escapeHTML(work.firstAppearance || "")}">${formatDate(work.firstAppearance)}</time>
-              </div>
-              <h2 class="work-title">${escapeHTML(work.title || "タイトル未設定")}</h2>
-              <p class="work-caption">${escapeHTML(work.caption || "")}</p>
-              <div class="work-actions">${sns}</div>
-            </div>
-          </article>`;
-      }).join("");
+  works.sort((a, b) => {
+    if (mode === "popular") {
+      return (Number(b.likes) || 0) - (Number(a.likes) || 0);
     }
+
+    return Number(a.number) - Number(b.number);
+  });
+
+  count.textContent = String(works.length).padStart(2, "0");
+
+  if (works.length === 0) {
+    grid.innerHTML =
+      '<div class="empty-state"><p>アルバムを準備しています。</p></div>';
+    return;
+  }
+
+  grid.innerHTML = works.map(work => {
+    const image = work.image
+      ? `<img class="work-image"
+          src="${escapeHTML(work.image)}"
+          alt="${escapeHTML(work.title || "作品画像")}"
+          loading="lazy">`
+      : `<div class="image-placeholder">GWAGWA</div>`;
+
+    const date = work.firstAppearance
+      ? `<time datetime="${escapeHTML(work.firstAppearance)}">
+          ${formatDate(work.firstAppearance)}
+        </time>`
+      : "";
+
+    const title = work.title
+      ? `<h2 class="work-title">${escapeHTML(work.title)}</h2>`
+      : "";
+
+    const caption = work.caption
+      ? `<p class="work-caption">${escapeHTML(work.caption)}</p>`
+      : "";
+
+    const sns = work.snsUrl
+      ? `<div class="work-actions">
+          <a class="sns-link"
+             href="${escapeHTML(work.snsUrl)}"
+             target="_blank"
+             rel="noopener noreferrer">SNSで見る ↗</a>
+        </div>`
+      : "";
+
+    return `
+      <article class="work-card">
+        <div class="work-image-link">${image}</div>
+        <div class="work-body">
+          <div class="work-meta">
+            <span class="work-number">
+              NO. ${escapeHTML(String(work.number).padStart(3, "0"))}
+            </span>
+            ${date}
+          </div>
+          ${title}
+          ${caption}
+          ${sns}
+        </div>
+      </article>`;
+  }).join("");
+}
+
+    
 
     sortOrder.addEventListener("change", renderWorks);
     renderWorks();
