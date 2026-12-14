@@ -190,9 +190,10 @@
     }
 
     .work-image {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+       width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: zoom-in;
     }
 
     .image-placeholder {
@@ -332,6 +333,39 @@
         transition-duration: .01ms !important;
       }
     }
+    .image-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.88);
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+}
+
+.image-modal.active {
+  display: flex;
+}
+
+.image-modal img {
+  max-width: 100%;
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.modal-close {
+  position: absolute;
+  top: 18px;
+  right: 24px;
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 42px;
+  cursor: pointer;
+}
   </style>
 </head>
 <body>
@@ -382,7 +416,10 @@
       </div>
     </section>
   </main>
-
+<div class="image-modal" id="image-modal" aria-hidden="true">
+  <button type="button" class="modal-close" id="modal-close" aria-label="閉じる">×</button>
+  <img id="modal-image" src="" alt="拡大画像">
+</div>
   <footer>
     <div class="container">
       <div class="footer-logo">Gwagwa Creative Works</div>
@@ -481,6 +518,42 @@ function renderWorks() {
   }).join("");
 }
     renderWorks();
+    const imageModal = document.getElementById("image-modal");
+const modalImage = document.getElementById("modal-image");
+const modalClose = document.getElementById("modal-close");
+
+grid.addEventListener("click", function(event) {
+  const clickedImage = event.target.closest(".work-image");
+
+  if (!clickedImage) return;
+
+  modalImage.src = clickedImage.src;
+  modalImage.alt = clickedImage.alt;
+  imageModal.classList.add("active");
+imageModal.setAttribute("aria-hidden", "false");
+document.body.style.overflow = "hidden";
+});
+
+function closeImageModal() {
+  imageModal.classList.remove("active");
+  imageModal.setAttribute("aria-hidden", "true");
+  modalImage.src = "";
+  document.body.style.overflow = "";
+}
+
+modalClose.addEventListener("click", closeImageModal);
+
+imageModal.addEventListener("click", function(event) {
+  if (event.target === imageModal) {
+    closeImageModal();
+  }
+});
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    closeImageModal();
+  }
+});
   </script>
 </body>
 </html>
