@@ -773,6 +773,40 @@ body {
 a, button {
   cursor: url("./icon-small.png") 16 12, pointer;
 }
+    
+/* Latest Work */
+
+.latest-section {
+  padding: 20px 0 88px;
+}
+
+.latest-work-link {
+  display: block;
+  width: min(100%, 520px);
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--paper);
+  box-shadow: 0 10px 30px rgba(60,70,60,0.07);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.latest-work-link:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 34px rgba(60,70,60,0.12);
+}
+
+.latest-work-image {
+  display: block;
+  width: 100%;
+  max-height: 650px;
+  object-fit: contain;
+}
+
+.works-placeholder {
+  text-decoration: none;
+}
+
   </style>
 </head>
 
@@ -914,46 +948,57 @@ a, button {
           </article>
 
           
+
 <article class="feature-card" id="works">
   <div>
-    <h3>Works</h3>
-    <p class="feature-subtitle">ぐわぐわの作品たち</p>
+    <h3>Album</h3>
+    <p class="feature-subtitle">ホバ猫コレクション</p>
     <p>
-      LINEスタンプやイラスト、
-      動画など。
-      ホバ猫を中心に、
-      小さな世界を少しずつ広げています。
+      XやTikTokに投稿したホバ猫の
+      写真アルバム。
+      いつものホバ猫も、
+      はじめましてのホバ猫も、
+      ここでゆっくり楽しんでね。
     </p>
     <a class="feature-link" href="./album/index.html">
-      作品アルバムを見る ›
+      アルバムを見る ›
     </a>
   </div>
 
-  <div class="works-placeholder coming-placeholder">
-    <span>GWAGWA COLLECTION</span>
-  </div>
+  <a class="works-placeholder coming-placeholder"
+     href="./album/index.html"
+     aria-label="ホバ猫コレクションのアルバムを見る">
+    <span>HOVERPURR COLLECTION</span>
+  </a>
 </article>
 
 
+
         </div>
       </div>
     </section>
 
-    <section class="coming-section">
-      <div class="container">
-        <div class="coming-banner">
-          <span class="coming-decoration" aria-hidden="true">❧</span>
+    
+<section class="latest-section">
+  <div class="container">
+    <div class="section-heading">
+      <p class="section-label">LATEST WORK</p>
+      <h2>最近のホバ猫</h2>
+      <p>今日もどこかで、ホバリング中。</p>
+    </div>
 
-          <div class="coming-content">
-            <p class="section-label">COMING SOON</p>
-            <h2>これからの世界</h2>
-            <p>もっと、いろいろなことを。</p>
-          </div>
-
-          <span class="coming-decoration" aria-hidden="true">❧</span>
-        </div>
-      </div>
-    </section>
+    <a class="latest-work-link"
+       href="./album/index.html"
+       aria-label="最新のホバ猫画像を見る">
+      <img
+        id="latest-work-image"
+        class="latest-work-image"
+        src=""
+        alt="最新のホバ猫の作品"
+      >
+    </a>
+  </div>
+</section>
 
   </main>
 
@@ -974,6 +1019,29 @@ a, button {
       </p>
     </div>
   </footer>
+
+<script src="./album/data.js"></script>
+
+<script>
+  const works = window.GWAGWA_WORKS || [];
+
+  if (works.length > 0) {
+    const latestWork = works.reduce((latest, work) =>
+      Number(work.number) > Number(latest.number)
+        ? work
+        : latest
+    );
+
+    const latestImage = document.getElementById("latest-work-image");
+
+    if (latestImage && latestWork.image) {
+      const imagePath = latestWork.image.replace(/^\.?\//, "");
+      latestImage.src = "./album/" + imagePath;
+      latestImage.alt = "ホバ猫コレクション No." + latestWork.number;
+    }
+  }
+</script>
+</body>
 
 </body>
 </html>
