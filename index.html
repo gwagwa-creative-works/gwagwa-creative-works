@@ -775,6 +775,41 @@ a, button {
 }
     
 
+/* Hoverpurr Collection - Latest Image */
+
+.works-placeholder {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  text-decoration: none;
+}
+
+.works-placeholder::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  z-index: -2;
+  background-image: var(--latest-image);
+  background-size: cover;
+  background-position: center;
+  filter: blur(3px);
+  transform: scale(1.03);
+}
+
+.works-placeholder::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(225, 228, 226, 0.68);
+}
+
+.works-placeholder span {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
   </style>
 </head>
 
@@ -981,6 +1016,32 @@ a, button {
       </p>
     </div>
   </footer>
+
+<script src="./album/data.js"></script>
+<script>
+  const works = window.GWAGWA_WORKS || [];
+
+  if (works.length > 0) {
+    const latestWork = works.reduce((latest, work) =>
+      Number(work.number) > Number(latest.number)
+        ? work
+        : latest
+    );
+
+    const collection = document.querySelector(".works-placeholder");
+
+    if (collection && latestWork.image) {
+      const imagePath = "./album/" +
+        latestWork.image.replace(/^\.?\//, "");
+
+      collection.style.setProperty(
+        "--latest-image",
+        `url("${imagePath}")`
+      );
+    }
+  }
+</script>
+</body>
 
 </body>
 
