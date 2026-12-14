@@ -8,14 +8,14 @@
 window.GWAGWA_WORKS = [
   {
     number: 1,
-    image: "./images/001.jpg"
+    image: "./images/001.png"
   },
   {
     number: 2,
-    image: "./images/002.jpg"
+    image: "./images/002.png"
   },
   {
     number: 3,
-    image: "./images/003.jpg"
+    image: "./images/003.png"
   }
 ];
