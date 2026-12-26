@@ -1,0 +1,15 @@
+{
+  "name": "Gwagwa Creative Works",
+  "short_name": "ぐわぐわ",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F7F8F5",
+  "theme_color": "#F7F8F5",
+  "icons": [
+    {
+      "src": "./gwagwa-icon.png",
+      "sizes": "1000x1000",
+      "type": "image/png"
+    }
+  ]
+}
