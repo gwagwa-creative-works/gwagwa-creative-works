@@ -459,7 +459,7 @@ a, button {
     </div>
   </footer>
 
-  <script src="./data.js"></script>
+  
   <script>
     const grid = document.getElementById("works-grid");
     const count = document.getElementById("work-count");
@@ -542,7 +542,41 @@ function renderWorks() {
       </article>`;
   }).join("");
 }
+    async function loadWorks() {
+  try {
+    const response = await fetch(
+      "https://api.github.com/repos/gwagwa-creative-works/gwagwa-creative-works/contents/album/images?ref=main",
+      { cache: "no-store" }
+    );
+
+    if (!response.ok) {
+      throw new Error("画像一覧を取得できませんでした");
+    }
+
+    const files = await response.json();
+
+    window.GWAGWA_WORKS = files
+      .filter(file =>
+        file.type === "file" &&
+        /^\d+\.(png|jpg|jpeg|webp)$/i.test(file.name) &&
+        file.download_url
+      )
+      .map(file => ({
+        number: Number(file.name.match(/^\d+/)[0]),
+        image: file.download_url
+      }))
+      .sort((a, b) => a.number - b.number);
+
     renderWorks();
+
+  } catch (error) {
+    console.error(error);
+    grid.innerHTML =
+      '<div class="empty-state"><p>作品を読み込めませんでした。時間をおいて再読み込みしてください。</p></div>';
+  }
+}
+
+loadWorks();
     const imageModal = document.getElementById("image-modal");
 const modalImage = document.getElementById("modal-image");
 const modalClose = document.getElementById("modal-close");
