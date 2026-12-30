@@ -775,6 +775,7 @@ a, button {
 }
     
 
+
 /* Hoverpurr Collection - Latest Image */
 
 .works-placeholder {
@@ -788,7 +789,7 @@ a, button {
   content: "";
   position: absolute;
   inset: -5px;
-  z-index: -2;
+  z-index: 0;
   background-image: var(--latest-image);
   background-size: cover;
   background-position: center;
@@ -800,16 +801,33 @@ a, button {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 1;
   background: rgba(225, 228, 226, 0.68);
 }
 
 .works-placeholder span {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   text-align: center;
 }
 
+.works-placeholder::before,
+.works-placeholder::after,
+.works-placeholder span {
+  transition: opacity 0.5s ease, filter 0.5s ease;
+}
+
+.works-placeholder:hover::before {
+  filter: blur(0);
+}
+
+.works-placeholder:hover::after {
+  opacity: 0.18;
+}
+
+.works-placeholder:hover span {
+  opacity: 0;
+}
 /* Hover reveal effect */
 
 .works-placeholder::before,
@@ -1047,29 +1065,46 @@ a, button {
     </div>
   </footer>
 
-<script src="./album/data.js"></script>
 <script>
-  const works = window.GWAGWA_WORKS || [];
+(async function () {
+  const collection = document.querySelector(".works-placeholder");
 
-  if (works.length > 0) {
-    const latestWork = works.reduce((latest, work) =>
-      Number(work.number) > Number(latest.number)
-        ? work
-        : latest
+  if (!collection) return;
+
+  try {
+    const response = await fetch(
+      "https://api.github.com/repos/gwagwa-creative-works/gwagwa-creative-works/contents/album/images?ref=main",
+      { cache: "no-store" }
     );
 
-    const collection = document.querySelector(".works-placeholder");
+    if (!response.ok) {
+      throw new Error("画像一覧を取得できませんでした");
+    }
 
-    if (collection && latestWork.image) {
-      const imagePath = "./album/" +
-        latestWork.image.replace(/^\.?\//, "");
+    const files = await response.json();
 
+    const images = files
+      .filter(file =>
+        file.type === "file" &&
+        /^\d+\.(png|jpg|jpeg|webp)$/i.test(file.name) &&
+        file.download_url
+      )
+      .sort((a, b) =>
+        Number(b.name.match(/^\d+/)[0]) -
+        Number(a.name.match(/^\d+/)[0])
+      );
+
+    if (images.length > 0) {
       collection.style.setProperty(
         "--latest-image",
-        `url("${imagePath}")`
+        `url("${images[0].download_url}")`
       );
     }
+
+  } catch (error) {
+    console.error("最新画像の取得に失敗しました:", error);
   }
+})();
 </script>
 </body>
 
