@@ -430,7 +430,8 @@ a, button {
           <label class="sort-wrap" for="sort-order">
             並び替え
             <select id="sort-order">
-  <option value="newest">作品番号順</option>
+  <option value="newest">作品番号順（最新を先頭）</option>
+  <option value="oldest">作品番号順（最古を先頭）</option>
 </select>
           </label>
         </div>
@@ -484,7 +485,15 @@ function renderWorks() {
     ? [...window.GWAGWA_WORKS]
     : [];
 
-  works.sort((a, b) => Number(a.number) - Number(b.number));
+const order = sortOrder.value;
+
+works.sort((a, b) => {
+  if (order === "oldest") {
+    return Number(a.number) - Number(b.number);
+  }
+
+  return Number(b.number) - Number(a.number);
+});
 
   count.textContent = String(works.length).padStart(2, "0");
 
@@ -577,6 +586,7 @@ function renderWorks() {
 }
 
 loadWorks();
+    sortOrder.addEventListener("change", renderWorks);
     const imageModal = document.getElementById("image-modal");
 const modalImage = document.getElementById("modal-image");
 const modalClose = document.getElementById("modal-close");
